@@ -1,0 +1,10 @@
+# gitstandup has no third-party dependencies.
+#
+# It needs Python 3.9+ and the git command line, nothing else. Install nothing:
+#
+#     python -m gitstandup --since "3 days ago"
+#
+# If you prefer a console script, install the project itself:
+#
+#     pip install -e .
+#     gitstandup --since "3 days ago"
