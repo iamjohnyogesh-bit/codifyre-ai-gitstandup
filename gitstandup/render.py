@@ -36,15 +36,6 @@ def _commit_bullet(commit: Commit, with_sha: bool = True) -> str:
     return f"{commit.subject} ({', '.join(parts)})"
 
 
-def _headline(summary: Summary) -> str:
-    authors = _plural(len(summary.authors), "author")
-    return (
-        f"{authors} &middot; {_plural(summary.commit_count, 'commit')} &middot; "
-        f"{_plural(summary.files_touched, 'file')} &middot; "
-        f"+{summary.insertions}/-{summary.deletions}"
-    )
-
-
 def render_markdown(
     summary: Summary,
     title: str = "Standup",
@@ -113,7 +104,8 @@ def render_text(summary: Summary, today: Optional[dt.date] = None) -> str:
     for day in summary.days:
         lines.append("")
         lines.append(
-            f"{_day_label(day.date, today)}  ({len(day.commits)} commits, +{day.insertions}/-{day.deletions})"
+            f"{_day_label(day.date, today)}  ({_plural(len(day.commits), 'commit')}, "
+            f"+{day.insertions}/-{day.deletions})"
         )
         for commit in day.commits:
             lines.append(f"  - {_commit_bullet(commit)}")
